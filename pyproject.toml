@@ -17,6 +17,9 @@ dev = [
     "pytest>=8",
 ]
 
+[tool.poetry]
+packages = [{ include = "primespace", from = "src" }]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
