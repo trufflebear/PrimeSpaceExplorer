@@ -161,6 +161,37 @@ def _update_selected_integer(chart_key: str, minimum: int, maximum: int) -> None
         st.session_state["selected_integer"] = selected_n
 
 
+def _write_viewport(viewport: IntegerViewport) -> None:
+    st.session_state["viewport_start"] = viewport.start
+    st.session_state["viewport_end"] = viewport.end
+
+
+def _current_viewport() -> IntegerViewport:
+    return IntegerViewport.for_range(
+        int(st.session_state["viewport_start"]),
+        int(st.session_state["viewport_end"]),
+        int(st.session_state["viewport_columns"]),
+    )
+
+
+def _jump_to_integer() -> None:
+    _write_viewport(_current_viewport().jump(int(st.session_state["jump-target"])))
+
+
+def _page_viewport_backward() -> None:
+    _write_viewport(_current_viewport().page_backward())
+
+
+def _page_viewport_forward(coverage_end: int) -> None:
+    _write_viewport(_current_viewport().page_forward(coverage_end))
+
+
+def _change_viewport_columns(delta: int) -> None:
+    st.session_state["viewport_columns"] = max(
+        1, int(st.session_state["viewport_columns"]) + delta
+    )
+
+
 def _apply_column_wheel(event: Any) -> None:
     if not isinstance(event, dict):
         return
@@ -516,53 +547,50 @@ def main() -> None:
             key="viewport_columns",
             help="The inclusive integer range stays fixed when columns change.",
         )
-        if geometry_controls[1].button(
-            "−", key="fewer-columns", help="Decrease columns"
-        ):
-            st.session_state["viewport_columns"] = max(1, int(columns) - 1)
-            st.rerun()
-        if geometry_controls[2].button(
-            "+", key="more-columns", help="Increase columns"
-        ):
-            st.session_state["viewport_columns"] = int(columns) + 1
-            st.rerun()
+        geometry_controls[1].button(
+            "−",
+            key="fewer-columns",
+            help="Decrease columns",
+            on_click=_change_viewport_columns,
+            args=(-1,),
+        )
+        geometry_controls[2].button(
+            "+",
+            key="more-columns",
+            help="Increase columns",
+            on_click=_change_viewport_columns,
+            args=(1,),
+        )
         st.caption("Mouse wheel over a landscape grid: up adds a column; down removes one.")
         viewport = IntegerViewport.for_range(int(start), int(end), int(columns))
-        jump_target = st.number_input(
+        st.number_input(
             "Jump to integer",
             min_value=1,
             step=1,
             value=int(start),
             key="jump-target",
         )
-        if st.button("Jump", width="stretch"):
-            jumped = viewport.jump(int(jump_target))
-            st.session_state["viewport_start"] = jumped.start
-            st.session_state["viewport_end"] = jumped.end
-            st.rerun()
+        st.button(
+            "Jump",
+            width="stretch",
+            on_click=_jump_to_integer,
+        )
         page_columns = st.columns(2)
         with page_columns[0]:
-            if st.button(
+            st.button(
                 "← Previous",
                 width="stretch",
                 disabled=viewport.start <= reader.range_start,
-            ):
-                previous = viewport.page_backward()
-                st.session_state["viewport_start"] = previous.start
-                st.session_state["viewport_end"] = previous.end
-                st.rerun()
+                on_click=_page_viewport_backward,
+            )
         with page_columns[1]:
-            if st.button(
+            st.button(
                 "Next →",
                 width="stretch",
                 disabled=viewport.end >= reader.range_end,
-            ):
-                following = viewport.page_forward(
-                    reader.range_end
-                )
-                st.session_state["viewport_start"] = following.start
-                st.session_state["viewport_end"] = following.end
-                st.rerun()
+                on_click=_page_viewport_forward,
+                args=(reader.range_end,),
+            )
         st.caption(
             f"Dataset coverage: {reader.range_start:,}–{reader.range_end:,}"
         )
