@@ -1,0 +1,78 @@
+{
+  "format": "primespace-csv",
+  "schema_version": 1,
+  "range": {
+    "start": 1,
+    "end": 100
+  },
+  "base_columns": [
+    "n",
+    "factorisation"
+  ],
+  "descriptors": [
+    {
+      "id": "prime.omega",
+      "version": "1.0.0",
+      "calculation_identity": "prime.omega@1.0.0",
+      "csv_column": "omega",
+      "parameters": {}
+    },
+    {
+      "id": "prime.big-omega",
+      "version": "1.0.0",
+      "calculation_identity": "prime.big-omega@1.0.0",
+      "csv_column": "Omega",
+      "parameters": {}
+    },
+    {
+      "id": "prime.max-exponent",
+      "version": "1.0.0",
+      "calculation_identity": "prime.max-exponent@1.0.0",
+      "csv_column": "max_exponent",
+      "parameters": {}
+    },
+    {
+      "id": "prime.s2",
+      "version": "1.0.0",
+      "calculation_identity": "prime.s2@1.0.0",
+      "csv_column": "S2",
+      "parameters": {}
+    },
+    {
+      "id": "prime.radical",
+      "version": "1.0.0",
+      "calculation_identity": "prime.radical@1.0.0",
+      "csv_column": "radical",
+      "parameters": {}
+    },
+    {
+      "id": "prime.tau",
+      "version": "1.0.0",
+      "calculation_identity": "prime.tau@1.0.0",
+      "csv_column": "tau",
+      "parameters": {}
+    },
+    {
+      "id": "prime.largest-prime-factor",
+      "version": "1.0.0",
+      "calculation_identity": "prime.largest-prime-factor@1.0.0",
+      "csv_column": "largest_prime",
+      "parameters": {}
+    },
+    {
+      "id": "prime.smallest-prime-factor",
+      "version": "1.0.0",
+      "calculation_identity": "prime.smallest-prime-factor@1.0.0",
+      "csv_column": "smallest_prime",
+      "parameters": {}
+    }
+  ],
+  "calculation_store": {
+    "format": "primespace-sqlite",
+    "schema_version": 1,
+    "record_schema_version": 1,
+    "key_schema": "primespace.calculation-key",
+    "key_schema_version": 1,
+    "hash_algorithm": "sha256"
+  }
+}

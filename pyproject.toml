@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primespace-explorer"
+version = "0.1.0"
+description = "A local environment for exploring the positive integers in PrimeSpace."
+requires-python = ">=3.10"
+dependencies = [
+    "plotly>=6.0",
+    "streamlit>=1.50",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
